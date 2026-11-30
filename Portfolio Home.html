@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kian O'Boyle | Mechanical Engineering Portfolio</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header / Hero */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 64px 0 48px;
+    }
+
+    .eyebrow {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      line-height: 1.15;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      font-size: 1.125rem;
+      color: var(--muted);
+      max-width: 680px;
+      margin-bottom: 24px;
+    }
+
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+      border-color: #cbd5e1;
+      background: #f1f5f9;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #1e40af;
+      border-color: #1e40af;
+      color: #ffffff;
+    }
+
+    /* Sections */
+    main {
+      padding: 56px 0;
+    }
+
+    section {
+      margin-bottom: 64px;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 24px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: -0.01em;
+    }
+
+    /* Project Cards */
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+    }
+
+    .project-media {
+      background: #e2e8f0;
+      min-height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-right: 1px solid var(--border);
+    }
+
+    .project-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .project-body {
+      padding: 28px;
+    }
+
+    .project-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .project-body h3 {
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+    }
+
+    .project-body p {
+      color: var(--muted);
+      margin-bottom: 14px;
+      font-size: 0.96rem;
+    }
+
+    .project-body ul {
+      padding-left: 18px;
+      margin-bottom: 18px;
+      font-size: 0.94rem;
+      color: #334155;
+    }
+
+    .project-body li {
+      margin-bottom: 6px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    .skill-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .skill-box h3 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .skill-box p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 32px 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2rem;
+      }
+      .project-card {
+        grid-template-columns: 1fr;
+      }
+      .project-media {
+        min-height: 200px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="eyebrow">Mechanical Engineering Portfolio</div>
+      <h1>Kian O'Boyle</h1>
+      <p class="subtitle">
+        B.S. Mechanical Engineering candidate at UNC Charlotte (May 2027, 3.96 GPA) focused on robotics, automation, mechatronics, and mechanical R&amp;D.
+      </p>
+      <div class="hero-links">
+        <a class="btn btn-primary" href="mailto:kianeoboyle@gmail.com">Email Me</a>
+        <!-- Upload your resume PDF to the repo root as resume.pdf -->
+        <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+        <!-- Replace with your actual LinkedIn and GitHub URLs -->
+        <a class="btn" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section id="projects">
+      <h2>Engineering Projects</h2>
+      <div class="project-list">
+
+        <!-- PROJECT 1 -->
+        <article class="project-card">
+          <div class="project-media">
+            <!-- To add a photo/CAD render: upload images/syringe-system.jpg and replace the <span> below with:
+                 <img src="images/syringe-system.jpg" alt="Machine Vision Syringe Inspection System CAD render" /> -->
+            <span>Add CAD Render / Prototype Photo<br /><code>images/syringe-system.jpg</code></span>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">Senior Design Capstone &bull; Aug 2026 &ndash; Present</div>
+            <h3>Machine Vision Syringe Inspection System</h3>
+            <p>
+              Collaborating on a 7-person team with an external pharmaceutical client to automate an intermediate syringe inspection step and reduce manual operator workload.
+            </p>
+            <ul>
+              <li>Authored system requirements with the client and progressed from concept selection through full SolidWorks assemblies and 2D drawings with GD&amp;T.</li>
+              <li>Designed the compliant gripper, syringe handling mechanism, and enclosure for manufacturability (DFM) under ISO 8 cleanroom constraints.</li>
+              <li>Performed structural FEA, managed a budgeted BOM, and completed formal FMEA and safety reviews.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">SolidWorks</span>
+              <span class="tag">GD&amp;T</span>
+              <span class="tag">FEA</span>
+              <span class="tag">FMEA</span>
+              <span class="tag">ISO 8 / DFM</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 2 -->
+        <article class="project-card">
+          <div class="project-media">
+            <!-- Replace with: <img src="images/pick-and-place.jpg" alt="Color-sorting Pick-and-Place Robot" /> -->
+            <span>Add Robot Photo / CAD Render<br /><code>images/pick-and-place.jpg</code></span>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">Junior Design (Co-Lead) &bull; Jan 2026 &ndash; May 2026</div>
+            <h3>Autonomous Pick-and-Place Robot</h3>
+            <p>
+              Co-led a 6-person team to design, fabricate, and program a robotic arm capable of sorting blocks by color in both manual and autonomous modes.
+            </p>
+            <ul>
+              <li>Modeled arm beam bending in MATLAB using the integration method to approximate loads and validated margins against Tresca and von Mises failure criteria.</li>
+              <li>Hand-fabricated the structural base plate, cutting and drilling to caliper-measured dimensions.</li>
+              <li>Finalized Python control code, integrated the full assembly, and defended design decisions in faculty reviews.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Mechatronics</span>
+              <span class="tag">Python</span>
+              <span class="tag">MATLAB</span>
+              <span class="tag">Stress Analysis</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 3 -->
+        <article class="project-card">
+          <div class="project-media">
+            <!-- Replace with: <img src="images/air-engine.jpg" alt="Precision Machined Air Engine" /> -->
+            <span>Add Machined Engine Photo<br /><code>images/air-engine.jpg</code></span>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">Machine Shop (Solo Project) &bull; Jan 2025 &ndash; Apr 2025</div>
+            <h3>Precision Machined Air Engine</h3>
+            <p>
+              Manufactured and assembled a functional compressed-air engine from raw stock to build hands-on precision machining and tolerance control skills.
+            </p>
+            <ul>
+              <li>Machined all mating components on a manual vertical milling machine and engine lathe.</li>
+              <li>Held critical running fits and alignments to a 0.003 in tolerance for smooth operation.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Vertical Mill</span>
+              <span class="tag">Lathe</span>
+              <span class="tag">0.003" Tolerance</span>
+              <span class="tag">Metrology</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Technical Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>CAD &amp; Drafting</h3>
+          <p>SolidWorks, 3D Assemblies, 2D Engineering Drawings, GD&amp;T</p>
+        </div>
+        <div class="skill-box">
+          <h3>Analysis &amp; Design</h3>
+          <p>FEA, FMEA, DFM, Stress &amp; Failure Analysis (Tresca / von Mises)</p>
+        </div>
+        <div class="skill-box">
+          <h3>Mechatronics &amp; Code</h3>
+          <p>Python, MATLAB, Arduino</p>
+        </div>
+        <div class="skill-box">
+          <h3>Fabrication</h3>
+          <p>Vertical Milling Machine, Engine Lathe, Rapid Prototyping</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>Kian O'Boyle &bull; Charlotte, NC</span>
+      <span><a href="mailto:kianeoboyle@gmail.com">kianeoboyle@gmail.com</a></span>
+    </div>
+  </footer>
+
+</body>
+</html>
